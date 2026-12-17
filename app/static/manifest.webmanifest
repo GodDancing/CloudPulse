@@ -1,0 +1,23 @@
+{
+  "name": "CloudPulse — 网易云 → Apple Music 每日歌单同步",
+  "short_name": "CloudPulse",
+  "description": "轻量、自托管的网易云音乐 → Apple Music 每日自动歌单同步服务",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F5F9",
+  "theme_color": "#FA243C",
+  "icons": [
+    {
+      "src": "/static/icons/cloudpulse-icon-on-light.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/cloudpulse-icon-on-light.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

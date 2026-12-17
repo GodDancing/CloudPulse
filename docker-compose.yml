@@ -1,0 +1,22 @@
+services:
+  cloudpulse:
+    build: .
+    container_name: cloudpulse-music-sync
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8787}:8787"
+    environment:
+      - PORT=8787
+      - TZ=${TZ:-Asia/Shanghai}
+      - DATA_DIR=/app/data
+      - WEB_PASSWORD=${WEB_PASSWORD:-}
+      - NETEASE_API_BASE_URL=${NETEASE_API_BASE_URL:-}
+      - DEFAULT_SYNC_TIME=${DEFAULT_SYNC_TIME:-07:00}
+    volumes:
+      - ./data:/app/data
+
+  # 可选：如果网易云风控升级导致内置客户端暂时受限，可取消下面注释并将 NETEASE_API_BASE_URL 设为 http://netease-api:3000
+  # netease-api:
+  #   image: binaryify/netease_cloud_music_api:latest
+  #   container_name: cloudpulse-netease-api
+  #   restart: unless-stopped
