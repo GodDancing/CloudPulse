@@ -55,6 +55,29 @@ uvicorn app.main:app --host 127.0.0.1 --port 8787 --reload
 
 ## Docker 部署
 
+支持直接拉取 GitHub Container Registry（GHCR）预构建的多架构镜像（`linux/amd64` / `linux/arm64`），也支持从源码自行构建。
+
+### 方式一：使用预构建镜像（推荐）
+
+```bash
+cp .env.example .env
+# 如部署到公网/NAS，建议在 .env 中设置 WEB_PASSWORD
+mkdir -p data
+
+docker pull ghcr.io/goddancing/cloudpulse:latest
+docker run -d \
+  --name cloudpulse-music-sync \
+  --restart unless-stopped \
+  -p 8787:8787 \
+  --env-file .env \
+  -v "$(pwd)/data:/app/data" \
+  ghcr.io/goddancing/cloudpulse:latest
+```
+
+如偏好使用 Docker Compose，也可以将 `docker-compose.yml` 中的 `build: .` 替换为 `image: ghcr.io/goddancing/cloudpulse:latest` 后执行 `docker compose up -d`。
+
+### 方式二：本地源码构建（Docker Compose）
+
 ```bash
 cp .env.example .env
 # 如部署到公网/NAS，建议在 .env 中设置 WEB_PASSWORD
